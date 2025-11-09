@@ -1,0 +1,1484 @@
+.root {
+  min-height: 100vh;
+  background: #020617;
+  color: #f1f5f9;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Ubuntu,
+    Arial,
+    sans-serif;
+}
+
+/* apply base styles to all descendants of this page */
+.root * {
+  box-sizing: border-box;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Scroll-snap container */
+.snapContainer {
+  height: 100svh; /* handles mobile browser chrome */
+  min-height: 100vh; /* fallback */
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Each slide */
+.snapItem {
+  position: relative; /* for pseudo-elements */
+  isolation: isolate; /* keep blending scoped */
+  overflow: hidden; /* hide gradient overflow */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100svh; /* full “page” */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* Extra tail space for last slide */
+.snapItem:last-child {
+  height: calc(100svh + 200px);
+  padding-bottom: calc(200px + 2rem) !important;
+}
+
+/* Gradient layers (shared) */
+.snapItem::before,
+.snapItem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.snapItem::before {
+  /* soft blur and opacity for the decorative gradients */
+  opacity: 0.9;
+  filter: blur(4px);
+  background-repeat: no-repeat;
+}
+
+/* Subtle vignette to pull focus inward */
+.snapItem::after {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(0, 0, 0, 0.45) 95%
+  );
+}
+
+.hero::before {
+  background-image:
+    radial-gradient(circle at 25% 35%, rgba(162, 0, 51, 0.55), transparent 60%),
+    radial-gradient(
+      circle at 80% 75%,
+      rgba(255, 255, 255, 0.08),
+      transparent 65%
+    );
+}
+
+.theme1::before {
+  background-image:
+    radial-gradient(circle at 70% 30%, rgba(162, 0, 51, 0.45), transparent 62%),
+    radial-gradient(
+      circle at 12% 82%,
+      rgba(255, 255, 255, 0.06),
+      transparent 70%
+    );
+}
+
+.theme2::before {
+  background-image:
+    radial-gradient(circle at 55% 80%, rgba(162, 0, 51, 0.5), transparent 60%),
+    radial-gradient(
+      circle at 90% 18%,
+      rgba(255, 255, 255, 0.07),
+      transparent 65%
+    );
+}
+
+.theme3::before {
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(162, 0, 51, 0.48), transparent 58%),
+    radial-gradient(
+      circle at 78% 82%,
+      rgba(255, 255, 255, 0.06),
+      transparent 68%
+    );
+}
+
+.theme4::before {
+  background-image:
+    radial-gradient(circle at 72% 40%, rgba(162, 0, 51, 0.52), transparent 60%),
+    radial-gradient(
+      circle at 20% 85%,
+      rgba(255, 255, 255, 0.07),
+      transparent 70%
+    );
+}
+
+.theme5::before {
+  background-image:
+    radial-gradient(circle at 40% 25%, rgba(162, 0, 51, 0.5), transparent 60%),
+    radial-gradient(
+      circle at 82% 78%,
+      rgba(255, 255, 255, 0.06),
+      transparent 68%
+    );
+}
+
+.theme6::before {
+  background-image:
+    radial-gradient(circle at 30% 70%, rgba(162, 0, 51, 0.5), transparent 62%),
+    radial-gradient(
+      circle at 85% 22%,
+      rgba(255, 255, 255, 0.07),
+      transparent 68%
+    );
+}
+
+.themeEnd::before {
+  background-image:
+    radial-gradient(circle at 60% 65%, rgba(162, 0, 51, 0.45), transparent 60%),
+    radial-gradient(
+      circle at 15% 30%,
+      rgba(255, 255, 255, 0.06),
+      transparent 68%
+    );
+}
+
+/* Gentle drift animation (disabled for reduced-motion users) */
+@media (prefers-reduced-motion: no-preference) {
+  .snapItem::before {
+    animation: drift 14s linear infinite;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Panel + pre for the report content */
+.panel {
+  width: 100%;
+  max-width: 56rem;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid #334155;
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.pre {
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  text-align: left;
+  font-size: 0.7rem; /* smaller */
+  line-height: 1.4;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  padding: 0.9rem 1.1rem;
+}
+
+/* JSON highlighted view */
+.jsonWrap {
+  max-height: 60vh;
+  overflow: auto;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  padding: 0.7rem 0.8rem; /* tighter padding for mobile */
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.65rem;
+}
+
+.jsonLine {
+  /* allow wrapping so long values don’t overflow on mobile */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tokenPunc {
+  color: #94a3b8;
+}
+
+.tokenKey {
+  color: #f8fafc;
+}
+
+.tokenColon {
+  color: #94a3b8;
+}
+
+.tokenString {
+  color: #10b981;
+}
+
+.tokenNumber {
+  color: #f59e0b;
+}
+
+.tokenBool {
+  color: #6366f1;
+  font-weight: 600;
+}
+
+.tokenNull {
+  color: #ef4444;
+  font-style: italic;
+}
+
+.tokenOther {
+  color: #e11d48;
+}
+
+/* Scrollbar (optional) */
+.jsonWrap::-webkit-scrollbar,
+.pre::-webkit-scrollbar {
+  width: 8px;
+}
+.jsonWrap::-webkit-scrollbar-track,
+.pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+.jsonWrap::-webkit-scrollbar-thumb,
+.pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* ...existing code... */
+.hero {
+  /* stack content vertically and center */
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.8vh, 0.5rem);
+  text-align: center;
+
+  /* account for iOS safe areas */
+  padding-top: max(2rem, env(safe-area-inset-top));
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+/* Logo */
+.hero > img {
+  width: clamp(100px, 50vw, 300px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+}
+
+/* Main title line: “UMass Meal Plan Wrapped” */
+.hero h1:first-of-type {
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  margin-bottom: clamp(0.9rem, 3vh, 1.4rem);
+}
+
+/* Accent span inside main title */
+.hero h1:first-of-type span {
+  color: #a20033;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-shadow:
+    0 2px 12px rgba(162, 0, 51, 0.35),
+    0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Secondary line: user-specific title */
+.hero h1:last-of-type {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 2.5vw, 3rem);
+  opacity: 0.95;
+  margin-bottom: 0;
+}
+
+/* Gentle float for the logo (respects reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > img {
+    animation: hero-float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Animation */
+@media (prefers-reduced-motion: no-preference) {
+  .snapItem::before {
+    animation: drift 14s linear infinite;
+  }
+}
+@keyframes drift {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.05) translateY(-4px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Hero enhancements */
+.accent {
+  color: #a20033;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.kicker {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  opacity: 0.5 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.scrollHint {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.6;
+  animation: hintPulse 2.8s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+}
+
+/* Section titles */
+.sectionTitle {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0 0 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 0 0 1.2rem;
+  opacity: 0.8;
+  font-size: 0.9rem;
+}
+
+/* Bar chart */
+.barChart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: end;
+}
+.barItem {
+  text-align: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.barOuter {
+  --bar-bg: linear-gradient(180deg, #a20033, #5a001d);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.barInner {
+  width: 100%;
+  height: var(--h);
+  background: var(--bar-bg);
+  border-radius: 0.5rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 8px 14px -6px rgba(162, 0, 51, 0.6);
+  animation: growBar 1s ease forwards;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+@keyframes growBar {
+  to {
+    transform: scaleY(1);
+  }
+}
+.barLabel {
+  display: block;
+  margin-top: 0.4rem;
+}
+.barValue {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+/* Meal type pills */
+.pillList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+.pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  backdrop-filter: blur(6px);
+}
+.pill span {
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+/* Week bars */
+.weekChartWrap {
+  width: 100%;
+}
+.smallHeading {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+.weekBars {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+.weekCol {
+  flex: 1;
+  text-align: center;
+}
+.weekBarOuter {
+  height: 120px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.6rem;
+  padding: 3px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.weekBarInner {
+  width: 100%;
+  height: var(--h);
+  background: linear-gradient(180deg, #f59e0b, #a20033);
+  border-radius: 0.45rem;
+  animation: growBar 1.2s ease forwards;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.weekLabel {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.weekVal {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.65;
+}
+
+/* Layout splits */
+.flexCols {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .flexCols {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .pillList {
+    max-width: 48%;
+  }
+  .weekChartWrap {
+    max-width: 52%;
+  }
+}
+
+/* Timeline */
+.timelineGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-top: 0.5rem;
+}
+.timeCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.75rem 0.85rem; /* tighter vertical padding */
+  position: relative;
+  overflow: hidden;
+}
+.timeCard h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+.bigNum {
+  font-size: 1.8rem; /* was 2.2rem: smaller for mobile fit */
+  margin: 0.05rem 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 480px) {
+  .bigNum {
+    font-size: 1.6rem;
+  }
+  .timeCard {
+    padding: 0.65rem 0.65rem 0.75rem;
+  }
+}
+.meta {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  text-transform: uppercase;
+}
+.metaSmall {
+  font-size: 0.6rem;
+  opacity: 0.6;
+  margin-top: 0.5rem;
+}
+.blurb {
+  margin: 0.4rem 0 0.2rem;
+  font-size: 0.8rem;
+}
+
+/* Value grid */
+.valueGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin-top: 0.75rem;
+  align-items: start;
+}
+.valueCard,
+.valueCardSpan {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.9rem 0.9rem 1rem;
+  border-radius: 0.9rem;
+  position: relative;
+}
+.valueCardSpan {
+  grid-column: 1/-1;
+}
+.label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.amount {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  letter-spacing: -0.01em;
+}
+.good {
+  color: #10b981;
+}
+.bad {
+  color: #ef4444;
+}
+
+/* Donut */
+.donutWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start; /* prevent legend from centering */
+}
+
+.donut {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 10px 28px -8px rgba(0, 0, 0, 0.6);
+  margin-left: auto; /* center horizontally */
+  margin-right: auto;
+}
+
+@media (min-width: 860px) {
+  .donutWrap {
+    flex-direction: row;
+    align-items: center; /* keep previous desktop layout */
+  }
+  .donut {
+    margin-left: 0; /* row layout: let natural flow */
+    margin-right: 0;
+  }
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-align: left; /* ensure left alignment */
+  align-self: stretch; /* prevent centering when column */
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.legend em {
+  font-style: normal;
+  opacity: 0.65;
+  margin-left: 0.15rem;
+}
+
+/* Guest ring */
+.guestWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.ring {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ringTrack,
+.ringProgress {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.ringTrack {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.ringProgress {
+  stroke: #a20033;
+  stroke-dashoffset: 100; /* start empty */
+  transition: stroke-dashoffset 1.2s ease;
+}
+
+.guestWrap:hover .ringProgress {
+  /* Optional hover pop: slightly advance to emphasize */
+  stroke-dashoffset: calc(var(--hoverOffset, 0) + (100 - var(--pct, 0)));
+}
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ringCenter span {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-top: 0.2rem;
+}
+
+.note {
+  font-size: 0.65rem;
+  opacity: 0.55;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Utility */
+.panel {
+  backdrop-filter: blur(12px);
+}
+
+/* Top-of-section stamp (not a watermark) */
+.stamp {
+  position: absolute;
+  top: max(0.75rem, calc(env(safe-area-inset-top) + 0.5rem));
+  left: 0;
+  right: 0;
+  transform: none; /* was translateX(-50%) */
+  display: flex;
+  justify-content: center; /* center horizontally */
+  gap: 0px;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.stampMain {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: clamp(0.6rem, 1.4vw, 1rem);
+  color: #f1f5f9;
+}
+
+.stampSub {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(0.6rem, 1.2vw, 1rem);
+  color: rgba(241, 245, 249, 0.7);
+}
+
+/* Optional: subtle divider dot between main and sub */
+.stampMain::after {
+  content: "•";
+  margin: 0 6px;
+  opacity: 0.5;
+}
+
+/* Single-line hero stamp (preserve case) */
+.stampSingle {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  color: #f1f5f9;
+  text-transform: none; /* do not uppercase */
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.stampAccent {
+  font-weight: 800;
+  color: white;
+  margin-left: 10px;
+}
+
+/* Tabs */
+.tabs {
+  margin-top: 0.25rem;
+}
+.tabList {
+  display: inline-flex;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  margin-bottom: 0.75rem;
+}
+.tab {
+  appearance: none;
+  border: 0;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.tabActive {
+  background: #a20033;
+  color: white;
+  box-shadow: 0 6px 18px -8px rgba(162, 0, 51, 0.8);
+}
+.tab:focus-visible {
+  outline: 2px solid #a20033;
+  outline-offset: 2px;
+}
+
+/* Iframe panel */
+.iframeWrap {
+  height: 60vh;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.65rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+}
+.iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.iframeFallback {
+  height: 60vh;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* JSON header (copy button row) */
+.jsonHeader {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 0.5rem;
+}
+
+.copyBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.05s ease;
+}
+.copyBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.copyBtn:active {
+  transform: translateY(1px);
+}
+.copyBtnSuccess {
+  background: #10b981;
+  border-color: #10b981;
+  color: #00130d;
+  box-shadow: 0 8px 18px -10px rgba(16, 185, 129, 0.8);
+}
+
+/* Visibility gating */
+.visible.hero > img {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visible.snapItem::before {
+    animation: drift 14s linear infinite;
+  }
+}
+
+/* Remove always-on animations; only run when parent has .visible */
+.barInner,
+.weekBarInner {
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.visible .barInner {
+  animation: growBar 1s ease forwards;
+}
+.visible .weekBarInner {
+  animation: growBar 1.2s ease forwards;
+}
+
+.donut {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+.visible .donut {
+  animation: spinIn 0.9s ease forwards;
+}
+
+.ringProgress {
+  transition: stroke-dashoffset 1.2s ease;
+}
+
+/* OPTIONAL: fade content in */
+.snapItem > .panel,
+.snapItem > img,
+.snapItem > p,
+.snapItem > h1,
+.snapItem > div {
+  transition: none;
+  opacity: 1;
+  transform: none;
+}
+.snapItem:not(.visible) > .panel,
+.snapItem:not(.visible) > img,
+.snapItem:not(.visible) > p,
+.snapItem:not(.visible) > h1,
+.snapItem:not(.visible) > div {
+  opacity: 1;
+  transform: none;
+}
+/* Keep only targeted animations triggered by .visible */
+.barInner,
+.weekBarInner {
+  transform-origin: bottom;
+  transform: scaleY(0);
+  will-change: transform;
+}
+.visible .barInner {
+  animation: growBar 0.9s ease forwards;
+}
+.visible .weekBarInner {
+  animation: growBar 1s ease forwards;
+}
+.donut {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+  will-change: transform, opacity;
+}
+.visible .donut {
+  animation: spinIn 0.9s ease forwards;
+}
+.ringProgress {
+  transition: stroke-dashoffset 1.2s ease;
+  will-change: stroke-dashoffset;
+}
+
+/* Reset bars when section not visible so animation can replay */
+.snapItem:not(.visible) .barInner,
+.snapItem:not(.visible) .weekBarInner {
+  transform: scaleY(0) !important;
+  animation: none !important;
+}
+
+/* Replay animation each time section becomes visible */
+.visible .barInner {
+  animation: growBar 0.9s ease forwards;
+}
+
+.visible .weekBarInner {
+  animation: growBar 1s ease forwards;
+}
+
+/* (Optional) force reflow hack to ensure replay on rapid scroll: add a tiny animation-delay */
+.visible .barInner {
+  animation-delay: 0.05s;
+}
+.visible .weekBarInner {
+  animation-delay: 0.05s;
+}
+
+/* Semester progress timeline */
+.semesterBox {
+  margin-top: 1rem;
+}
+.semesterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.5rem;
+}
+.semesterTimeline {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.semesterFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0; /* start empty */
+  background: linear-gradient(90deg, #1268e1, #00ffcc);
+  box-shadow: 0 6px 18px -8px rgba(162, 0, 51, 0.7) inset;
+  will-change: width;
+  transition: width 1s ease;
+  border-radius: 10px;
+}
+.snapItem:not(.visible) .semesterFill {
+  width: 0 !important; /* reset so it can replay on re-enter */
+}
+.snapItem.visible .semesterFill {
+  width: var(--p);
+}
+.semesterMarks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  pointer-events: none;
+}
+.semesterMark {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.semesterMarkCurrent {
+  opacity: 1;
+  font-weight: 700;
+}
+.semesterMeta {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* JSON copy button floating inside frame */
+.copyBtnFloating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0.3rem 0.55rem;
+  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+}
+.copyBtnFloating:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+.copyBtnFloating.copyBtnSuccess {
+  background: #10b981;
+  border-color: #10b981;
+  color: #00130d;
+}
+/* Ensure jsonWrap can position floating button */
+.jsonWrap {
+  position: relative;
+  padding-top: 2rem; /* space so top lines not hidden by button */
+}
+
+.stack {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.backTopBtn {
+  margin-top: 0.25rem; /* space from panel */
+  padding: 0.55rem 1rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  background: #a20033;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgba(162, 0, 51, 0.7);
+  transition:
+    background 0.18s ease,
+    transform 0.15s ease;
+  align-self: center; /* center horizontally */
+}
+.backTopBtn:hover {
+  background: #c0003f;
+}
+.backTopBtn:active {
+  transform: translateY(1px);
+}
+
+/* Hero action buttons */
+.heroActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.actionBtn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #a20033;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.18s ease,
+    transform 0.15s ease;
+  box-shadow: 0 6px 18px -8px rgba(162, 0, 51, 0.7);
+}
+
+.actionBtn:hover {
+  background: #c0003f;
+}
+
+.actionBtn:active {
+  transform: translateY(1px);
+}
+
+.actionBtnSecondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+.actionBtnSecondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.actionBtnSecondary:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 480px) {
+  .actionBtn,
+  .actionBtnSecondary {
+    font-size: 0.58rem;
+    padding: 0.5rem 0.85rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Ensure the donut is only hidden when the section is not visible, and add the missing keyframes */
+@keyframes spinIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-90deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* Override earlier rules: hide donut only when section is not visible */
+.snapItem:not(.visible) .donut {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+
+/* When section becomes visible, show + animate */
+.snapItem.visible .donut {
+  opacity: 1;
+  transform: none;
+  animation: spinIn 0.9s ease forwards;
+}
+
+/* Center label inside donut (was missing) */
+.donutHole {
+  position: absolute;
+  inset: 18%;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.donutHole span {
+  font-size: 0.6rem;
+  opacity: 0.7;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* Compact value display (new) */
+.valueCompact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gaugeWrapper {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.gaugeSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gaugeTrack,
+.gaugeArc {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.gaugeTrack {
+  stroke: rgba(255, 255, 255, 0.15);
+}
+
+.gaugeArc {
+  stroke: url(#gaugeGrad);
+  stroke: #a20033;
+  transition: stroke-dashoffset 1.2s ease;
+}
+
+.snapItem:not(.visible) .gaugeArc {
+  stroke-dashoffset: 100 !important;
+}
+
+.gaugeCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeMain {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.gaugeSub {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-top: 0.2rem;
+}
+
+.gaugeDelta {
+  margin-top: 0.35rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.metricChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.metricChip,
+.metricChipWide {
+  flex: 1 1 calc(50% - 0.5rem);
+  min-width: 130px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.55rem 0.6rem 0.6rem;
+  border-radius: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metricChipWide {
+  flex: 1 1 100%;
+  min-width: 100%;
+}
+
+.mcLabel {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.mcValue {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mcValueSmall {
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.goodChip {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 12px -6px rgba(16, 185, 129, 0.4);
+}
+
+.badChip {
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 4px 12px -6px rgba(239, 68, 68, 0.4);
+}
+
+@media (max-width: 480px) {
+  .gaugeWrapper {
+    width: 130px;
+    height: 130px;
+  }
+  .gaugeMain {
+    font-size: 0.95rem;
+  }
+  .metricChip,
+  .metricChipWide {
+    padding: 0.5rem 0.55rem 0.55rem;
+  }
+  .mcValue {
+    font-size: 0.78rem;
+  }
+}
+
+.countUp {
+  font-variant-numeric: tabular-nums;
+}
+
+.snapItem.visible .countUp {
+  animation: countPulse 0.25s ease;
+}
+
+@keyframes countPulse {
+  0% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Cost-per-swipe highlight (no donut) */
+.swipeCard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.swipeValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.swipeLabel {
+  font-size: 0.58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+.swipeCompare {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.swipeMeter {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.swipeMeterFill {
+  width: 0%;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #10b981, #f59e0b, #a20033);
+  transition: width 1s ease;
+  will-change: width;
+}
